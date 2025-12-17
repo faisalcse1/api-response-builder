@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.faisalcse1</groupId>
+  <artifactId>api-response-builder</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+    <name>Api Response Builder</name>
+    <description>Standard API response wrapper for Spring Web services</description>
+    <url>https://github.com/faisalcse1/api-response-builder</url>
+    <licenses>
+    <license>
+        <name>Apache License, Version 2.0</name>
+        <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+</licenses>
+
+<developers>
+<developer>
+    <id>https://github.com/faisalcse1</id>
+    <name>MD FAISAL</name>
+    <email>faisalcse3@gmail.com</email>
+</developer>
+</developers>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <maven.compiler.source>17</maven.compiler.source>
+      <maven.compiler.target>17</maven.compiler.target>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
+      <version>5.7.1</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-params</artifactId>
+      <version>5.7.1</version>
+      <scope>test</scope>
+    </dependency>
+
+      <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-web</artifactId>
+          <version>7.0.2</version>
+          <scope>provided</scope>
+      </dependency>
+
+      <!-- Spring Page API -->
+      <dependency>
+          <groupId>org.springframework.data</groupId>
+          <artifactId>spring-data-commons</artifactId>
+          <version>3.2.4</version>
+          <scope>provided</scope>
+      </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+            <execution>
+                <id>attach-sources</id>
+                <goals><goal>jar</goal></goals>
+            </execution>
+        </executions>
+    </plugin>
+
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.6.3</version>
+            <executions>
+                <execution>
+                    <id>attach-javadocs</id>
+                    <goals><goal>jar</goal></goals>
+                </execution>
+            </executions>
+        </plugin>
+
+        <!-- Optional GPG signing (skip for Windows testing) -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.4</version>
+            <executions>
+                <execution>
+                    <id>sign-artifacts</id>
+                    <phase>verify</phase>
+                    <goals><goal>sign</goal></goals>
+                </execution>
+            </executions>
+        </plugin>
+        <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.9.0</version>
+            <extensions>true</extensions>
+            <configuration>
+                <publishingServerId>central</publishingServerId>
+                <!-- optional for auto-release of non-SNAPSHOTs -->
+                <!-- <autoPublish>true</autoPublish> -->
+            </configuration>
+        </plugin>
+    </plugins>
+  </build>
+
+    <distributionManagement>
+        <snapshotRepository>
+            <id>central</id>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+        </snapshotRepository>
+        <!-- Optional: final (non-SNAPSHOT) releases are typically handled
+             via the central-publishing-maven-plugin, so you can omit <repository>
+             or leave it empty. The s01.oss.sonatype.org URLs should be removed. -->
+    </distributionManagement>
+
+</project>
